@@ -106,6 +106,7 @@
       <article class="card reveal"><span class="i i-lg" style="--src:url(assets/icons/git-merge.svg)"></span><h3 class="title-1">Difftool and mergetool</h3><p class="body-6">Set DiffPilot as <code>git difftool</code> and <code>git mergetool</code> with a few lines of config.</p></article>
       <article class="card reveal"><span class="i i-lg" style="--src:url(assets/icons/robot.svg)"></span><h3 class="title-1">Agent in the panel</h3><p class="body-6">Ask about a change, draft a review, or fix every comment with any Agent Client Protocol agent.</p></article>
       <article class="card reveal"><span class="i i-lg" style="--src:url(assets/icons/git-pull-request.svg)"></span><h3 class="title-1">GitHub pull requests</h3><p class="body-6">Browse PRs waiting for you, import their comments, and submit a review without opening a browser.</p></article>
+      <article class="card reveal"><span class="i i-lg" style="--src:url(assets/icons/graph.svg)"></span><h3 class="title-1">Change-impact graph</h3><p class="body-6">See which files and functions use the code you changed, before you approve it. Click a node to jump to its diff.</p></article>
       <article class="card reveal"><span class="i i-lg" style="--src:url(assets/icons/file-pdf.svg)"></span><h3 class="title-1">Images and PDFs too</h3><p class="body-6">Compare images by swipe, onion skin or pixel difference. PDF pages show changed words boxed.</p></article>
     </div>
   </div>
@@ -159,6 +160,7 @@
     <div class="tabs reveal" role="tablist" aria-label="Screenshots">
       <button class="tab" role="tab" id="t-agent" aria-controls="p-agent" aria-selected="true">Agent review</button>
       <button class="tab" role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" tabindex="-1">Ask about a change</button>
+      <button class="tab" role="tab" id="t-graph" aria-controls="p-graph" aria-selected="false" tabindex="-1">Impact graph</button>
       <button class="tab" role="tab" id="t-difftool" aria-controls="p-difftool" aria-selected="false" tabindex="-1">git difftool</button>
       <button class="tab" role="tab" id="t-merge" aria-controls="p-merge" aria-selected="false" tabindex="-1">git mergetool</button>
       <button class="tab" role="tab" id="t-submit" aria-controls="p-submit" aria-selected="false" tabindex="-1">Submit a review</button>
@@ -174,6 +176,10 @@
     <div class="panel" role="tabpanel" id="p-ask" aria-labelledby="t-ask" hidden>
       <div class="frame"><a class="zoom" href="assets/screens/ask-agent.jpg"><img loading="lazy" src="assets/screens/ask-agent-sm.jpg" width="1200" height="750" alt="Agent panel explaining the selected lines, listing risks and a recommendation"></a></div>
       <div><h3 class="heading-6">Ask about any change</h3><p class="body-6">Select lines and choose Ask agent. The answer shows up in the side panel, with risks and a suggested fix.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-graph" aria-labelledby="t-graph" hidden>
+      <div class="frame"><a class="zoom" href="assets/screens/impact-graph.jpg"><img loading="lazy" src="assets/screens/impact-graph-sm.jpg" width="1200" height="750" alt="Change-impact graph of a large change: changed files as green and yellow nodes, linked to each other by the references between them"></a></div>
+      <div><h3 class="heading-6">See what your change touches</h3><p class="body-6">Open Impact graph (<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>) to see the changed files and the files that use what changed. Switch to Functions for the changed functions and their callers. Click a node to see who uses what, double-click to open its diff.</p><p class="body-6"><a href="docs.html#impact-graph">How it works</a></p></div>
     </div>
     <div class="panel" role="tabpanel" id="p-difftool" aria-labelledby="t-difftool" hidden>
       <div class="frame"><a class="zoom" href="assets/screens/difftool.jpg"><img loading="lazy" src="assets/screens/difftool-sm.jpg" width="1200" height="750" alt="DiffPilot opened by git difftool, showing two changed Apex classes in split view"></a></div>

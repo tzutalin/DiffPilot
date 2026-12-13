@@ -47,6 +47,7 @@
     <a href="#git-difftool">git difftool</a>
     <a href="#git-mergetool">git mergetool</a>
     <a href="#conflicts">Conflicts in the review</a>
+    <a href="#impact-graph">Change-impact graph</a>
     <a href="#agents">Coding agents</a>
     <a href="#shortcuts">Shortcuts</a>
     <a href="#reference">Option reference</a>
@@ -197,6 +198,16 @@ CONFLICT (content): Merge conflict in force-app/main/default/classes/DiscountSer
     <p>Run plain <code>dip</code> while a merge is in progress and conflicted files show up in the file tree with a warning mark. Opening one shows its conflict blocks with ours and theirs labelled. The bar above the diff offers <strong>Resolve with</strong> your agent, which asks the agent to resolve every conflict in the working tree. Review the result in the same window before you commit.</p>
     <figure><a class="zoom" href="assets/screens/conflict.jpg"><img loading="lazy" src="assets/screens/conflict-sm.jpg" width="1200" height="750" alt="A conflicted Apex class in the review view, with a Resolve with OpenCode button above the diff"></a><figcaption class="caption-2 muted">A conflicted file during a merge, with the agent option above the diff.</figcaption></figure>
 
+    <h2 id="impact-graph" class="heading-4">Change-impact graph</h2>
+    <p>Click <strong>Impact graph</strong> in the header, choose <strong>View → Change-Impact Graph</strong>, or press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>. The graph shows the changed files and the unchanged files elsewhere in the repository that use them: a symbol defined in a changed hunk, or an import of a changed module. Arrows point at the changed file.</p>
+    <ul>
+      <li><strong>Files / Functions</strong> switches the level. At the function level, nodes are the changed functions (modified, added or deleted) and the functions that call them, with the line of each call. Functions are found by parsing Rust, Python, JavaScript/TypeScript, Go, Java, C/C++, C#, Ruby, PHP, Swift, Kotlin, Scala, Bash, Lua and Apex, and with a brace and indentation heuristic for other languages.</li>
+      <li>Pan, zoom and drag nodes. Search files, <strong>Fit</strong> to the window, <strong>Re-layout</strong>, or hide files with no links.</li>
+      <li>Click a node for a card of who uses what. Double-click it, or press <strong>Open diff</strong>, to jump to that file's diff.</li>
+    </ul>
+    <figure><a class="zoom" href="assets/screens/impact-graph.jpg"><img loading="lazy" src="assets/screens/impact-graph-sm.jpg" width="1200" height="750" alt="Change-impact graph with the Files and Functions switch, a file search box and a legend for modified, added and deleted files"></a><figcaption class="caption-2 muted">A large change in the impact graph. Colors mark modified, added and deleted files.</figcaption></figure>
+    <div class="note body-6"><span class="i" style="--src:url(assets/icons/lightbulb.svg)"></span><p>References are found with <code>git grep</code>, not a language server, so the graph is a quick map rather than a complete call graph. Very common names are skipped, and for pull requests, which have no file text, functions come from the names in the hunk headers.</p></div>
+
     <h2 id="agents" class="heading-4">Coding agents</h2>
     <p>DiffPilot talks to agents over the Agent Client Protocol. Pick one of 29 presets in setup, including Claude Code, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot CLI, OpenCode and Kiro, or enter any ACP command with its own environment variables under <strong>Settings → Agent</strong>. If the agent needs signing in, DiffPilot shows the command to run.</p>
     <ul>
@@ -216,6 +227,7 @@ CONFLICT (content): Merge conflict in force-app/main/default/classes/DiscountSer
         <tr><td>Go to file</td><td><kbd>⌘</kbd> <kbd>P</kbd></td></tr>
         <tr><td>Open recent repository or PR</td><td><kbd>⌘</kbd> <kbd>O</kbd></td></tr>
         <tr><td>Refresh</td><td><kbd>⌘</kbd> <kbd>R</kbd></td></tr>
+        <tr><td>Show or hide the change-impact graph</td><td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd></td></tr>
         <tr><td>Show or hide the agent panel</td><td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>?</kbd></td></tr>
         <tr><td>Settings</td><td><kbd>⌘</kbd> <kbd>,</kbd></td></tr>
         <tr><td>Save a comment</td><td><kbd>⌘</kbd> <kbd>Return</kbd></td></tr>
