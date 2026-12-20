@@ -4,6 +4,17 @@ The public website and support hub for **DiffPilot**, the native Git diff and co
 
 **Live site:** https://tzutalin.github.io/DiffPilot/
 
+## Download
+
+[**Download DiffPilot on the Mac App Store**](https://apps.apple.com/us/app/diffpilot-git-diff-review/id6834689259) (free, no account).
+
+Or install it with Homebrew:
+
+```sh
+brew trust --cask tzutalin/tap/diffpilot
+brew install --cask tzutalin/tap/diffpilot
+```
+
 | Page | Purpose |
 | --- | --- |
 | [`index.html`](index.html) | Landing page (App Store marketing URL) |
@@ -29,7 +40,7 @@ GitHub → Settings → Pages → Deploy from a branch → `mainline` / root. Th
 
 ## Before release
 
-- The App Store links use the real app ID `6834689259`. After Apple approves the app, remove the "in App Store review" line in the download section of `index.html`.
+- The download buttons in `index.html` and the install step in `docs.html` link to the live App Store listing, https://apps.apple.com/us/app/diffpilot-git-diff-review/id6834689259.
 - Confirm the price shown on the site matches App Store Connect.
 
 ## Assets
