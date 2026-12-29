@@ -199,7 +199,7 @@ CONFLICT (content): Merge conflict in force-app/main/default/classes/DiscountSer
     <figure><a class="zoom" href="assets/screens/conflict.jpg"><img loading="lazy" src="assets/screens/conflict-sm.jpg" width="1200" height="750" alt="A conflicted Apex class in the review view, with a Resolve with OpenCode button above the diff"></a><figcaption class="caption-2 muted">A conflicted file during a merge, with the agent option above the diff.</figcaption></figure>
 
     <h2 id="impact-graph" class="heading-4">Change-impact graph</h2>
-    <p>Click <strong>Impact graph</strong> in the header, choose <strong>View → Change-Impact Graph</strong>, or press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>. The graph shows the changed files and the unchanged files elsewhere in the repository that use them: a symbol defined in a changed hunk, or an import of a changed module. Arrows point at the changed file.</p>
+    <p>Choose <strong>Impact graph</strong> in the <strong>Review tools</strong> menu (or right-click the diff), choose <strong>View → Change-Impact Graph</strong>, or press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>. The graph shows the changed files and the unchanged files elsewhere in the repository that use them: a symbol defined in a changed hunk, or an import of a changed module. Arrows point at the changed file.</p>
     <ul>
       <li><strong>Files / Functions</strong> switches the level. At the function level, nodes are the changed functions (modified, added or deleted) and the functions that call them, with the line of each call. Functions are found by parsing Rust, Python, JavaScript/TypeScript, Go, Java, C/C++, C#, Ruby, PHP, Swift, Kotlin, Scala, Bash, Lua and Apex, and with a brace and indentation heuristic for other languages.</li>
       <li>Pan, zoom and drag nodes. Search files, <strong>Fit</strong> to the window, <strong>Re-layout</strong>, or hide files with no links.</li>
@@ -215,6 +215,7 @@ CONFLICT (content): Merge conflict in force-app/main/default/classes/DiscountSer
       <li><strong>Ask agent</strong> on selected lines explains the change in the side panel.</li>
       <li><strong>Polish with AI</strong> on a comment rewrites a rough note into clear feedback.</li>
       <li><strong>Fix comments with agent</strong> sends every open comment, with file and line, in one message. The changes land in your working tree and the diff refreshes.</li>
+      <li>Diagrams in the agent's replies render in the panel. Double-click one to open it in a viewer you can pan and zoom.</li>
     </ul>
     <p>File writes and commands wait for your approval in the panel unless you turn on automatic approval. Agents can't touch your <code>.git</code> folder.</p>
 
@@ -224,14 +225,16 @@ CONFLICT (content): Merge conflict in force-app/main/default/classes/DiscountSer
       <tbody>
         <tr><td>Next file / previous file</td><td><kbd>J</kbd> / <kbd>K</kbd></td></tr>
         <tr><td>Mark file reviewed</td><td><kbd>R</kbd></td></tr>
-        <tr><td>Go to file</td><td><kbd>⌘</kbd> <kbd>P</kbd></td></tr>
-        <tr><td>Open recent repository or PR</td><td><kbd>⌘</kbd> <kbd>O</kbd></td></tr>
+        <tr><td>Go to file or run a command</td><td><kbd>⌘</kbd> <kbd>P</kbd></td></tr>
+        <tr><td>Open a recent repository or PR, or type a folder path</td><td><kbd>⌘</kbd> <kbd>O</kbd></td></tr>
         <tr><td>Refresh</td><td><kbd>⌘</kbd> <kbd>R</kbd></td></tr>
         <tr><td>Show or hide the change-impact graph</td><td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd></td></tr>
         <tr><td>Show or hide the agent panel</td><td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>?</kbd></td></tr>
         <tr><td>Settings</td><td><kbd>⌘</kbd> <kbd>,</kbd></td></tr>
         <tr><td>Save a comment</td><td><kbd>⌘</kbd> <kbd>Return</kbd></td></tr>
         <tr><td>Search in the diff</td><td><kbd>⌘</kbd> <kbd>F</kbd></td></tr>
+        <tr><td>Open a line in your editor (on GitHub for a PR)</td><td><kbd>⌘</kbd>-click the line</td></tr>
+        <tr><td>Line options: copy, open, comment, Review tools</td><td>Right-click the line</td></tr>
       </tbody>
     </table></div>
     <p>Change any of them under <strong>Settings → Keymap</strong>.</p>
